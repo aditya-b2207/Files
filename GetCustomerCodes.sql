@@ -1,18 +1,20 @@
-/****** Object:  StoredProcedure [dbo].[GetCustomerCodesByMaterial_A860]    Script Date: 12/3/2026 11:12:47 PM ******/
+USE [SalesOrderProd];
+GO
+
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE PROCEDURE [dbo].[GetCustomerCodesByMaterial_A860]
+ALTER PROCEDURE [dbo].[GetCustomerCodesByMaterial_A860]
     @CompanyCode BIGINT,
     @MaterialDescription NVARCHAR(200)
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @md_lower NVARCHAR(200);
+    DECLARE @md_lower NVARCHAR(210);
 
     -- Normalize the material received from the API
     SET @md_lower = LOWER(LTRIM(RTRIM(@MaterialDescription)));
@@ -27,7 +29,7 @@ BEGIN
         POTATO JYOTI G GRADE M11
     */
 
-	 IF @CompanyCode = 1054
+    IF @CompanyCode = 1054
        AND @md_lower = N'jyoti g g4 grade m11'
     BEGIN
         SET @md_lower = N'potato jyoti g grade m11';
@@ -38,6 +40,23 @@ BEGIN
     BEGIN
         SET @md_lower = N'potato jyoti g grade m11';
     END;
+
+    ------------------------------------------------------------------------
+    -- NEW: Automatically add Potato prefix for CompanyCode 1054
+    -- If Potato is already present at the beginning, do not add it again.
+    ------------------------------------------------------------------------
+
+    IF @CompanyCode = 1054
+       AND ISNULL(@md_lower, N'') <> N''
+       AND @md_lower <> N'potato'
+       AND @md_lower NOT LIKE N'potato %'
+    BEGIN
+        SET @md_lower = N'potato ' + @md_lower;
+    END;
+
+    ------------------------------------------------------------------------
+    -- Existing customer code retrieval logic (UNCHANGED)
+    ------------------------------------------------------------------------
 
     ;WITH d AS
     (
@@ -82,4 +101,3 @@ BEGIN
         CustomerCode;
 END;
 GO
-
