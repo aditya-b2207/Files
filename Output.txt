@@ -1,0 +1,12 @@
+IndentId	IndentNumber	CompanyCode	CartId	CustomerCode	CustomerName	BillingAddress	BillingCity	BillingState	BillingZipCode	ShippingAddress	ShippingCity	ShippingState	ShippingZipCode	ContactPersonName	ContactPersonNumber	InvoiceType	CustomerRemarks	SalesOrganisation	DistChannel	Division	Plant	TotalItems	TotalCases	OrderTotal	IndentStatus	SubmittedByUserCode	SubmittedByRole	SubmittedAt	ApprovedByUserCode	ApprovedByRole	ApprovedAt	RejectedByUserCode	RejectedAt	RejectionReason	SOStatus	SONumber	SOGeneratedAt	SOErrorMessage	UpdatedByUserCode	UpdatedAt	CanCurrentActorDecide
+1	1	1070	1	AGAAC12136	ASHIK AGRO CHEMICALS-ANANTNAG	ARAFAT MARKET, OLD K.M D,	ANANTNAG	NULL	192102	Test Shipping Address	Nashik	Maharashtra	422001	Test Customer	9876543210	ZFCM	UAT test order	MCPL	01	27	GC45	1	5.0000	34500.00	APPROVED	AGAAC12136	CUSTOMER	2026-12-22 14:25:41.085	23082824	TM	2026-12-23 11:52:00.691	NULL	NULL	NULL	NOT_CREATED	NULL	NULL	NULL	23082824	2026-12-23 11:52:00.691	0
+
+
+IndentItemId	IndentId	SourceCartItemId	MaterialCode	MaterialDescription	ConversionId	OrderUnit	CaseQuantity	QuantityPerCase	EquivalentQuantity	EquivalentUnit	SAPBaseUOM	ConditionAmount	PricingUnit	PricingUOM	ConditionUnit	ConditionType	PriceValidFrom	PriceValidTo	LineAmount
+1	1	2	ACCTRAPSP1LAL	TRAPPER SUPER 1 LTR (ALU)	243	CASE	5.0000	10.0000	50.0000	LTR	NULL	690.0000	1	L	INR	ZBAG	2026-06-16	2027-03-31	34500.00
+
+ApproverUserCode	ApproverName	ApproverRole
+23082824	Aditya Borade	TM
+
+Return Value
+0
