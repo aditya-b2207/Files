@@ -1,0 +1,15 @@
+Customer:
+UserId	UserCode	CompanyCode	UserType	Name	ContactNumber	Email	Password	RepManCode	IsActive	RoleId	FirstName	LastName	Role_Details	JobTitle	Location	MPIN	Updated_At
+12258	AGSBB9378	1070	Customer	SUMAN BEEJ BHANDAR	9460141456	AGSBB9378	d84v+avwFQoCr4HDPAtYKGcjLn4JqIsp0uP8WsvqS0U=	23082824	1	1	NULL	NULL	Customer	NULL	NULL	NULL	NULL
+
+TM:
+UserId	UserCode	CompanyCode	UserType	Name	ContactNumber	Email	Password	RepManCode	IsActive	RoleId	FirstName	LastName	Role_Details	JobTitle	Location	MPIN	Updated_At
+14780	23082824	1070	Employee	Aditya Borade	7420993968	23082824@mahindra.com	C/qsNnXbAKmffuo+sHNoia595JaAI8etEgEAfOlD500=	27420993	1	2	Aditya	Borade	TM	TM	NULL	NULL	NULL
+
+RM:
+UserId	UserCode	CompanyCode	UserType	Name	ContactNumber	Email	Password	RepManCode	IsActive	RoleId	FirstName	LastName	Role_Details	JobTitle	Location	MPIN	Updated_At
+14783	27420993	1070	Employee	Bhavesh Bhavsar	9763802940	27420993@mahindra.com	C/qsNnXbAKmffuo+sHNoia595JaAI8etEgEAfOlD500=	29763802	1	3	Bhavesh	Bhavsar	RM	NULL	NULL	NULL	NULL
+
+ZM:
+UserId	UserCode	CompanyCode	UserType	Name	ContactNumber	Email	Password	RepManCode	IsActive	RoleId	FirstName	LastName	Role_Details	JobTitle	Location	MPIN	Updated_At
+14784	29763802	1070	Employee	Profit Center Head	742099685	29763802@mahindra.com	C/qsNnXbAKmffuo+sHNoia595JaAI8etEgEAfOlD500=	30044029	1	4	Profit	Center	ZM	Zonal Manager	NULL	NULL	NULL
