@@ -1,140 +1,169 @@
-1 - Product and price records by company
-SourceTable      CompanyCode          RowCount    DistinctMaterials
----------------- -------------------- ----------- -----------------
-TB_PriceMaster   1049                 19931       633
-TB_PriceMaster   1054                 42234       580
-TB_PriceMaster   1070                 5334        4
-TB_ProductMaster 1049                 29386       633
-TB_ProductMaster 1054                 42234       580
-TB_ProductMaster 1070                 5334        4
-
-2 - 1070 sales organisation, distribution channel, division and SAP condition types
-SalesOrganisation Dist_Channel Division Condition_Type                                     Condition_Table PriceRows   Materials
------------------ ------------ -------- -------------------------------------------------- --------------- ----------- -----------
-MCPL                           27       ZBAG                                               A860            4765        4
-MCPL                           27       ZBAG                                               A862            569         4
-
-3 - 1070 Product Master sample (no price fields)
-ProductId            CompanyCode          Material_Code                                      Material_Description                                                                                                     Crop                                     Variety                                  Stage                Grade Unit_Of_Measurement
--------------------- -------------------- -------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------ ---------------------------------------- ---------------------------------------- -------------------- ----- -------------------
-52126                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52127                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52128                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52129                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52138                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52139                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52140                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52141                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52142                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52143                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52144                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52159                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52160                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52161                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52162                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52163                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52164                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52177                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52178                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52179                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52180                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52181                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52182                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52183                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52199                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52202                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52203                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52204                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52205                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-52206                1070                 ACCBSAFE 1L                                        B-SAFE 1L                                                                                                                NULL                                     NULL                                     NULL                 NULL  NULL
-
-4 - 1070 duplicate material keys in ProductMaster (must resolve before unique index)
-Material_Code                                      DuplicateRows
--------------------------------------------------- -------------
-ACCBSAFE 5L                                        1754
-ACCBSAFE 1L                                        1732
-ACCBSAFE 500ML                                     1684
-ACCTRAPSP1LAL                                      164
-
-5 - ProductMaster records without corresponding PriceMaster material
-Material_Code                                      Material_Description
--------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------
-
-6 - PriceMaster materials missing from ProductMaster
-Material_Number                                    ExampleDescription                                                                                                       PriceConditionRows
--------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------ ------------------
-
-7 - 1070 deletion indicators and availability by validity range
-DeletionIndicator PriceRows   CurrentlyValidDateRows
------------------ ----------- ----------------------
-(blank)           5269        34
-X                 65          65
-
-8 - Catalog visibility lost when SQL requires a non-null image URL
-TotalPriceMaterials MaterialsWithMatchingImage MaterialsInRowsWithoutImage
-------------------- -------------------------- ---------------------------
-4                   0                          4
-Warning: Null value is eliminated by an aggregate or other SET operation.
-
-9 - Existing crop and variety labels in 1070 price data
-Crop                                     Variety                                  Materials
----------------------------------------- ---------------------------------------- -----------
-UNKNOWN                                                                           4
-
-10 - Columns available in the two product-related data tables
-TableName                                                                                                                        column_id   ColumnName                                                                                                                       SqlType                                                                                                                          MaxLengthBytes is_nullable
--------------------------------------------------------------------------------------------------------------------------------- ----------- -------------------------------------------------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------- -------------- -----------
-TB_PriceMaster                                                                                                                   1           CompanyCode                                                                                                                      bigint                                                                                                                           8              0
-TB_PriceMaster                                                                                                                   2           SalesOrganisation                                                                                                                nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   3           Dist_Channel                                                                                                                     nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   4           Division                                                                                                                         nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   5           Material_Number                                                                                                                  nvarchar                                                                                                                         100            1
-TB_PriceMaster                                                                                                                   6           Material_Description                                                                                                             nvarchar                                                                                                                         240            1
-TB_PriceMaster                                                                                                                   7           Material_Type                                                                                                                    nvarchar                                                                                                                         60             1
-TB_PriceMaster                                                                                                                   8           Condition_Type                                                                                                                   nvarchar                                                                                                                         100            1
-TB_PriceMaster                                                                                                                   9           Number_of_the_Condition_Record                                                                                                   nvarchar                                                                                                                         100            1
-TB_PriceMaster                                                                                                                   10          Condition_Amount                                                                                                                 decimal                                                                                                                          9              1
-TB_PriceMaster                                                                                                                   11          Condition_Unit                                                                                                                   nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   12          Unit_Of_Measurement                                                                                                              nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   13          Customer_Number                                                                                                                  nvarchar                                                                                                                         100            1
-TB_PriceMaster                                                                                                                   14          Plant                                                                                                                            nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   15          Region                                                                                                                           nvarchar                                                                                                                         80             1
-TB_PriceMaster                                                                                                                   16          Deletion_Indicator                                                                                                               varchar                                                                                                                          1              1
-TB_PriceMaster                                                                                                                   17          Valid_From                                                                                                                       date                                                                                                                             3              1
-TB_PriceMaster                                                                                                                   18          Valid_To                                                                                                                         date                                                                                                                             3              1
-TB_PriceMaster                                                                                                                   19          Pricing_Unit                                                                                                                     nvarchar                                                                                                                         20             1
-TB_PriceMaster                                                                                                                   20          Booking_Amount                                                                                                                   decimal                                                                                                                          9              1
-TB_PriceMaster                                                                                                                   21          Variety                                                                                                                          nvarchar                                                                                                                         80             1
-TB_PriceMaster                                                                                                                   22          Crop                                                                                                                             nvarchar                                                                                                                         80             1
-TB_PriceMaster                                                                                                                   23          Grade                                                                                                                            nvarchar                                                                                                                         80             1
-TB_PriceMaster                                                                                                                   24          ImagePath                                                                                                                        nvarchar                                                                                                                         -1             1
-TB_PriceMaster                                                                                                                   25          Stage                                                                                                                            nvarchar                                                                                                                         80             1
-TB_PriceMaster                                                                                                                   26          Condition_Table                                                                                                                  nvarchar                                                                                                                         10             1
-TB_PriceMaster                                                                                                                   27          Material_Description_Lower                                                                                                       nvarchar                                                                                                                         240            1
-TB_PriceMaster                                                                                                                   28          PackSize                                                                                                                         nvarchar                                                                                                                         100            1
-TB_PriceMaster                                                                                                                   29          Priority                                                                                                                         int                                                                                                                              4              1
-TB_PriceMaster                                                                                                                   30          ProductId                                                                                                                        int                                                                                                                              4              1
-TB_PriceMaster                                                                                                                   31          Id                                                                                                                               int                                                                                                                              4              0
-TB_ProductImages                                                                                                                 1           ProductId                                                                                                                        int                                                                                                                              4              0
-TB_ProductImages                                                                                                                 2           ProductName                                                                                                                      nvarchar                                                                                                                         510            1
-TB_ProductImages                                                                                                                 3           ImageURL                                                                                                                         nvarchar                                                                                                                         -1             0
-TB_ProductImages                                                                                                                 4           APIURL                                                                                                                           nvarchar                                                                                                                         -1             1
-TB_ProductImages                                                                                                                 5           CompanyCode                                                                                                                      bigint                                                                                                                           8              1
-TB_ProductMaster                                                                                                                 1           ProductId                                                                                                                        bigint                                                                                                                           8              0
-TB_ProductMaster                                                                                                                 2           CompanyCode                                                                                                                      bigint                                                                                                                           8              1
-TB_ProductMaster                                                                                                                 3           Material_Code                                                                                                                    nvarchar                                                                                                                         100            1
-TB_ProductMaster                                                                                                                 4           Material_Description                                                                                                             nvarchar                                                                                                                         240            1
-TB_ProductMaster                                                                                                                 5           Crop                                                                                                                             nvarchar                                                                                                                         80             1
-TB_ProductMaster                                                                                                                 6           Variety                                                                                                                          nvarchar                                                                                                                         80             1
-TB_ProductMaster                                                                                                                 7           Stage                                                                                                                            nvarchar                                                                                                                         40             1
-TB_ProductMaster                                                                                                                 8           Grade                                                                                                                            nvarchar                                                                                                                         10             1
-TB_ProductMaster                                                                                                                 9           Unit_Of_Measurement                                                                                                              nvarchar                                                                                                                         10             1
-TB_ProductMaster                                                                                                                 10          ImagePath                                                                                                                        nvarchar                                                                                                                         240            1
-
-11 - Existing unique indexes and constraints on ProductMaster
-IndexName                                                                                                                        is_unique is_primary_key IndexedColumns
--------------------------------------------------------------------------------------------------------------------------------- --------- -------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-PK_TB_ProductMaster                                                                                                              1         1              ProductId
+USE [SalesOrderUAT];
+GO
 
 
-Completion time: 2026-12-17T01:09:11.8236916+05:30
+SET ANSI_NULLS ON;
+GO
+SET QUOTED_IDENTIFIER ON;
+GO
+CREATE OR ALTER PROCEDURE dbo.USP_MSAL_GetIndentDetails1070
+    @IndentId BIGINT,
+    @ActorUserCode NVARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SET @ActorUserCode = NULLIF(LTRIM(RTRIM(@ActorUserCode)), N'');
+
+    IF @IndentId IS NULL OR @IndentId <= 0 OR @ActorUserCode IS NULL
+        THROW 51003, 'Valid IndentId and ActorUserCode are required.', 1;
+
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM dbo.TB_MSAL_Indent AS I
+        WHERE I.IndentId = @IndentId AND I.CompanyCode = 1070
+    )
+        THROW 51011, 'Indent not found for CompanyCode 1070.', 1;
+
+    DECLARE @ActorRoleId INT;
+    SELECT TOP (1) @ActorRoleId = U.RoleId
+    FROM dbo.Users AS U
+    WHERE U.CompanyCode = 1070
+      AND U.UserCode = @ActorUserCode
+      AND U.IsActive = 1;
+
+    -- Match GetIndentList1070: an active customer can read their own indent
+    -- even if RoleId has not been populated on the customer Users record.
+    IF NOT EXISTS
+    (
+        SELECT 1 FROM dbo.Users AS U
+        WHERE U.CompanyCode = 1070
+          AND U.UserCode = @ActorUserCode
+          AND U.IsActive = 1
+    )
+        THROW 51001, 'User is not authorized to view this indent.', 1;
+
+    -- Allow customer own indent; for other actors use same mapping as list/approval.
+    IF NOT EXISTS
+    (
+        SELECT 1
+        FROM dbo.TB_MSAL_Indent AS I
+        WHERE I.IndentId = @IndentId AND I.CompanyCode = 1070
+          AND
+          (
+              I.CustomerCode = @ActorUserCode
+              OR EXISTS
+              (
+                  SELECT 1
+                  FROM dbo.Users AS CU
+                  LEFT JOIN dbo.Users AS TM
+                      ON TM.CompanyCode = CU.CompanyCode
+                     AND TM.UserCode = CU.RepManCode AND TM.IsActive = 1
+                  LEFT JOIN dbo.Users AS RM
+                      ON RM.CompanyCode = TM.CompanyCode
+                     AND RM.UserCode = TM.RepManCode AND RM.IsActive = 1
+                  WHERE CU.CompanyCode = 1070
+                    AND CU.UserCode = I.CustomerCode AND CU.IsActive = 1
+                    AND @ActorUserCode IN (CU.RepManCode, TM.RepManCode, RM.RepManCode)
+              )
+          )
+    )
+        THROW 51001, 'User is not authorized to view this indent.', 1;
+
+    -- Result #1: immutable checkout snapshot + current decision / SAP statuses.
+    SELECT
+        I.IndentId, I.IndentNumber, I.CompanyCode, I.CartId,
+        I.CustomerCode, I.CustomerName,
+        I.BillingAddress, I.BillingCity, I.BillingState, I.BillingZipCode,
+        I.ShippingAddress, I.ShippingCity, I.ShippingState, I.ShippingZipCode,
+        I.ContactPersonName, I.ContactPersonNumber,
+        I.InvoiceType, I.CustomerRemarks,
+        I.SalesOrganisation, I.DistChannel, I.Division, I.Plant,
+        I.TotalItems, I.TotalCases, I.OrderTotal,
+        I.IndentStatus, I.SubmittedByUserCode, I.SubmittedByRole, I.SubmittedAt,
+        I.ApprovedByUserCode,
+        COALESCE(
+            NULLIF(LTRIM(RTRIM(AU.Name)), N''),
+            NULLIF(LTRIM(RTRIM(CONCAT(AU.FirstName, N' ', AU.LastName))), N'')
+        ) AS ApprovedByUserName,
+        I.ApprovedByRole, I.ApprovedAt,
+        I.RejectedByUserCode,
+        COALESCE(
+            NULLIF(LTRIM(RTRIM(RU.Name)), N''),
+            NULLIF(LTRIM(RTRIM(CONCAT(RU.FirstName, N' ', RU.LastName))), N'')
+        ) AS RejectedByUserName,
+        I.RejectedAt, I.RejectionReason,
+        I.SOStatus, I.SONumber, I.SOGeneratedAt, I.SOErrorMessage,
+        I.UpdatedByUserCode, I.UpdatedAt,
+        CAST(CASE
+            WHEN I.IndentStatus = N'PENDING'
+                 AND I.SOStatus = N'NOT_CREATED'
+                 AND @ActorRoleId IN (2,3,4,9)
+                 AND EXISTS
+                 (
+                     SELECT 1
+                     FROM dbo.Users AS CU
+                     LEFT JOIN dbo.Users AS TM
+                        ON TM.CompanyCode = CU.CompanyCode
+                       AND TM.UserCode = CU.RepManCode AND TM.IsActive = 1
+                     LEFT JOIN dbo.Users AS RM
+                        ON RM.CompanyCode = TM.CompanyCode
+                       AND RM.UserCode = TM.RepManCode AND RM.IsActive = 1
+                     WHERE CU.CompanyCode = 1070
+                       AND CU.UserCode = I.CustomerCode AND CU.IsActive = 1
+                       AND @ActorUserCode IN (CU.RepManCode, TM.RepManCode, RM.RepManCode)
+                 )
+            THEN 1 ELSE 0 END AS BIT) AS CanCurrentActorDecide
+    FROM dbo.TB_MSAL_Indent AS I
+    -- Join saved approver/rejector, not the current login.
+    -- No IsActive condition: history remains readable if staff are deactivated.
+    LEFT JOIN dbo.Users AS AU
+      ON AU.CompanyCode = I.CompanyCode
+     AND AU.UserCode = I.ApprovedByUserCode
+    LEFT JOIN dbo.Users AS RU
+      ON RU.CompanyCode = I.CompanyCode
+     AND RU.UserCode = I.RejectedByUserCode
+    WHERE I.CompanyCode = 1070 AND I.IndentId = @IndentId;
+
+    -- Result #2: use saved product quantities/prices, NEVER current cart/master.
+    SELECT
+        II.IndentItemId, II.IndentId, II.SourceCartItemId,
+        II.MaterialCode, II.MaterialDescription, II.ConversionId,
+        II.OrderUnit, II.CaseQuantity, II.QuantityPerCase,
+        II.EquivalentQuantity, II.EquivalentUnit, II.SAPBaseUOM,
+        II.ConditionAmount, II.PricingUnit, II.PricingUOM,
+        II.ConditionUnit, II.ConditionType,
+        II.PriceValidFrom, II.PriceValidTo,
+        II.LineAmount
+    FROM dbo.TB_MSAL_IndentItems AS II
+    WHERE II.IndentId = @IndentId
+    ORDER BY II.IndentItemId;
+
+    -- Result #3: current eligible mapped approvers. This is a LIVE hierarchy
+    -- lookup, not an approval-time historical snapshot. Actual deciding user is
+    -- returned separately in result #1.
+    SELECT DISTINCT
+        U.UserCode AS ApproverUserCode,
+        COALESCE(NULLIF(LTRIM(RTRIM(U.Name)), N''),
+            NULLIF(LTRIM(RTRIM(CONCAT(U.FirstName, N' ', U.LastName))), N'')) AS ApproverName,
+        CASE U.RoleId
+            WHEN 2 THEN N'TM'
+            WHEN 3 THEN N'RM'
+            WHEN 4 THEN N'PCH'
+            WHEN 9 THEN N'COMMERCIAL'
+        END AS ApproverRole
+    FROM dbo.TB_MSAL_Indent AS I
+    JOIN dbo.Users AS CU
+      ON CU.CompanyCode = 1070 AND CU.UserCode = I.CustomerCode AND CU.IsActive = 1
+    LEFT JOIN dbo.Users AS TM
+      ON TM.CompanyCode = CU.CompanyCode AND TM.UserCode = CU.RepManCode AND TM.IsActive = 1
+    LEFT JOIN dbo.Users AS RM
+      ON RM.CompanyCode = TM.CompanyCode AND RM.UserCode = TM.RepManCode AND RM.IsActive = 1
+    CROSS APPLY (VALUES (CU.RepManCode), (TM.RepManCode), (RM.RepManCode)) AS M(UserCode)
+    JOIN dbo.Users AS U
+      ON U.CompanyCode = 1070 AND U.UserCode = M.UserCode AND U.IsActive = 1
+     AND U.RoleId IN (2,3,4,9)
+    WHERE I.CompanyCode = 1070 AND I.IndentId = @IndentId
+    ORDER BY ApproverRole, ApproverUserCode;
+END;
+GO
